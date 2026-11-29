@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultasDGT Recurso — Asesoría Vial y Alegaciones DGT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --navy: #1E293B;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --border: #E5E7EB;
+      --muted: #4B5563;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .serif { font-family: 'Lora', Georgia, serif; }
+    .masthead {
+      border-bottom: 2px solid var(--navy);
+      background: var(--surface);
+      padding: 16px 24px;
+    }
+    .masthead-inner {
+      max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+    .alert-pill {
+      background: var(--red-soft); color: var(--red); border: 1px solid #FECACA;
+      padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 34px 20px 64px; }
+    .hero {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start;
+      border-bottom: 1px solid var(--border); padding-bottom: 32px;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.02rem; }
+    .cta-card {
+      background: var(--surface); border: 1px solid var(--navy); border-top: 4px solid var(--red);
+      border-radius: 10px; padding: 24px; box-shadow: 0 8px 24px rgba(30,41,59,0.06);
+    }
+    .cta-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .cta-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 0.94rem;
+      cursor: pointer; text-decoration: none; border: 1px solid transparent;
+    }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: #0F172A; }
+    .btn-sec { background: #fff; color: var(--navy); border-color: var(--navy); margin-top: 8px; }
+    .analyzer {
+      margin-top: 32px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+    }
+    .form-grid {
+      margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="date"], input[type="text"] {
+      width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-family: inherit; font-size: 0.95rem; background: var(--bg); color: var(--navy);
+    }
+    .verdict {
+      margin-top: 22px; padding: 18px 20px; border-radius: 10px;
+      border-left: 5px solid var(--navy); background: #F1F5F9;
+    }
+    .verdict.urgent { border-left-color: var(--red); background: var(--red-soft); }
+    .verdict h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal {
+      background: #fff; max-width: 440px; width: 100%; padding: 26px; border-radius: 12px; border: 1px solid var(--navy);
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 44px; }
+  </style>
+  <meta name="description" content="MultasDGT Recurso — Asesoría Vial y Alegaciones DGT — Herramienta y portal web optimizado para España." />
+  <link rel="canonical" href="https://multasdgt-recurso.pages.dev/" />
+  <meta property="og:title" content="MultasDGT Recurso — Asesoría Vial y Alegaciones DGT" />
+  <meta property="og:description" content="MultasDGT Recurso — Asesoría Vial y Alegaciones DGT — Herramienta y portal web optimizado para España." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MultasDGT Recurso — Asesoría Vial y Alegaciones DGT" />
+  <meta name="twitter:description" content="MultasDGT Recurso — Asesoría Vial y Alegaciones DGT — Herramienta y portal web optimizado para España." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MultasDGT Recurso — Asesoría Vial y Alegaciones DGT", "url": "https://multasdgt-recurso.pages.dev", "description": "MultasDGT Recurso — Asesoría Vial y Alegaciones DGT — Herramienta y portal web optimizado para España.", "inLanguage": "es-ES"}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand serif">⚖️ MultasDGT <span style="font-weight:400;font-size:0.92rem;color:#4B5563;">· Asesoría Jurídica Vial</span></div>
+      <span class="alert-pill">⏱️ Plazo legal de alegaciones: 20 días naturales</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Analiza la viabilidad de recurrir tu multa DGT antes de pagar</h1>
+        <p>Comprueba al instante cuántos días te quedan del plazo legal de 20 días naturales (art. 95 LSV) y si te conviene presentar alegaciones exigiendo la prueba fotográfica y el certificado metrológico del cinemómetro o acogerte al pronto pago.</p>
+      </div>
+      <div class="cta-card">
+        <h3>Escrito Jurídico de Alegaciones DGT</h3>
+        <p>Descarga el modelo formal dirigido a la Jefatura Provincial de Tráfico con solicitud de foto homologada y certificado del radar + modelo ZBE + guía Sede Electrónica.</p>
+        <a class="btn btn-navy" href="#" onclick="return false;"  rel="noopener">Próximamente</a>
+        <button class="btn btn-sec" onclick="openModal()">🔑 Ya tengo mi código</button>
+      </div>
+    </section>
+
+    <section class="analyzer">
+      <h2>Analizador de Viabilidad de Recurso DGT</h2>
+      <div class="form-grid">
+        <div>
+          <label for="fineType">Tipo de sanción</label>
+          <select id="fineType" onchange="analyze()">
+            <option value="radar">Radar fijo o móvil (velocidad)</option>
+            <option value="zbe">Zona de Bajas Emisiones (ZBE)</option>
+            <option value="semaforo">Cámara foto-rojo / Semáforo</option>
+            <option value="parking">Estacionamiento / ORA</option>
+          </select>
+        </div>
+        <div>
+          <label for="notifDate">Fecha de notificación</label>
+          <input id="notifDate" type="date" onchange="analyze()" />
+        </div>
+        <div>
+          <label for="reason">Motivo principal</label>
+          <select id="reason" onchange="analyze()">
+            <option value="prueba">No se adjunta foto clara / margen de error</option>
+            <option value="senal">Señalización deficiente u oculta</option>
+            <option value="conductor">Error en identificación de conductor / titular</option>
+            <option value="clara">Infracción clara sin defectos formales</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="verdictBox" class="verdict">
+        <h3 id="verdictTitle">Selecciona la fecha de notificación para calcular tu plazo</h3>
+        <p id="verdictDesc">El plazo de 20 días naturales empieza a contar desde el día siguiente a la notificación en papel o apertura en DEV/miDGT.</p>
+      </div>
+    </section>
+
+    <footer>MultasDGT Recurso · Información jurídica orientativa conforme a la Ley de Seguridad Vial y Orden ICT/155/2020.</footer>
+  </main>
+
+  <div id="modalBg" class="modal-bg">
+    <div class="modal">
+      <h3 style="margin-bottom:8px;">Desbloquear Escrito Jurídico DGT</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">Introduce el código de tu compra en Ko-fi para descargar el escrito formal completo.</p>
+      <input id="codeIn" type="text" placeholder="Ej: DGT2026" style="text-transform:uppercase;margin-bottom:10px;" />
+      <div id="err" style="color:var(--red);font-size:0.85rem;display:none;margin-bottom:8px;">Código no válido. Revisa tu recibo de Ko-fi.</div>
+      <div id="ok" style="color:#059669;font-size:0.88rem;display:none;margin-bottom:8px;font-weight:600;">✓ Código verificado. Descargando escrito...</div>
+      <button class="btn btn-navy" onclick="unlock()">Validar y Descargar</button>
+      <button class="btn btn-sec" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const dInput = document.getElementById('notifDate');
+    const today = new Date();
+    const def = new Date(today);
+    def.setDate(today.getDate() - 5);
+    dInput.value = def.toISOString().split('T')[0];
+
+    function analyze() {
+      const fine = document.getElementById('fineType').value;
+      const reason = document.getElementById('reason').value;
+      const dt = new Date(dInput.value);
+      const box = document.getElementById('verdictBox');
+      const title = document.getElementById('verdictTitle');
+      const desc = document.getElementById('verdictDesc');
+      if (isNaN(dt.getTime())) return;
+
+      const diffDays = Math.floor((new Date().setHours(0,0,0,0) - dt.setHours(0,0,0,0)) / 86400000);
+      const remaining = 20 - diffDays;
+
+      if (remaining < 0) {
+        box.className = 'verdict urgent';
+        title.textContent = 'Plazo de 20 días agotado (hace ' + Math.abs(remaining) + ' días)';
+        desc.textContent = 'El plazo voluntario de alegaciones y pronto pago ha vencido. Revisa si procede recurso extraordinario de revisión por defecto de notificación.';
+        return;
+      }
+
+      const viable = (fine === 'radar' || fine === 'zbe' || reason !== 'clara');
+      box.className = remaining <= 5 ? 'verdict urgent' : 'verdict';
+      if (viable) {
+        title.textContent = `Viabilidad ALTA de recurso · Te quedan ${remaining} días naturales`;
+        desc.textContent = 'Recomendación: Presenta escrito de alegaciones solicitando la prueba fotográfica completa y el certificado de verificación periódica del cinemómetro/cámara (Orden ICT/155/2020) antes de que venza el plazo.';
+      } else {
+        title.textContent = `Viabilidad BAJA · Te quedan ${remaining} días naturales`;
+        desc.textContent = 'Si la infracción está plenamente acreditada y sin defectos formales, valora acogerte al pronto pago (50% de reducción) dentro de estos ' + remaining + ' días.';
+      }
+    }
+
+    function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
+
+    function unlock() {
+      const code = document.getElementById('codeIn').value.trim().toUpperCase();
+      if (code !== 'DGT2026') {
+        document.getElementById('err').style.display = 'block';
+        document.getElementById('ok').style.display = 'none';
+        return;
+      }
+      document.getElementById('err').style.display = 'none';
+      document.getElementById('ok').style.display = 'block';
+      const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Escrito Formal de Alegaciones DGT</title>
+      <style>body{font-family:Georgia,serif;max-width:820px;margin:34px auto;padding:0 24px;color:#1E293B;line-height:1.65}
+      h1{font-size:20px;text-align:center;text-transform:uppercase;border-bottom:2px solid #1E293B;padding-bottom:10px}
+      h2{font-size:16px;margin-top:24px;color:#0F172A}.box{border:1px solid #CBD5E1;padding:18px;margin:16px 0;background:#FAF9F6}</style></head>
+      <body><h1>Escrito Formal de Alegaciones — Jefatura Provincial de Tráfico</h1>
+      <p><strong>A LA JEFATURA PROVINCIAL DE TRÁFICO DE ___________________________</strong></p>
+      <p>D./Dña. ____________________________________, mayor de edad, con DNI/NIE __________________, y domicilio a efectos de notificaciones en ____________________________________________________, ante esa Jefatura comparece y <strong>EXPONE:</strong></p>
+      <p>Que con fecha ____/____/202___ le ha sido notificada denuncia con número de expediente ______________________, relativa al vehículo matrícula ______________, y dentro del plazo legal de 20 días naturales (art. 95 del RDL 6/2015, Ley de Seguridad Vial), formula las siguientes <strong>ALEGACIONES:</strong></p>
+      <div class="box"><p><strong>PRIMERA.- Presunción de inocencia y prueba fotográfica homologada:</strong> Se solicita la remisión íntegra de la fotografía captada por el dispositivo, donde se aprecie sin lugar a dudas la matrícula y la ausencia de otros vehículos en el campo de medición.</p>
+      <p><strong>SEGUNDA.- Control metrológico del cinemómetro (Orden ICT/155/2020):</strong> Se solicita el certificado de verificación periódica en vigor en la fecha de los hechos, así como la aplicación exacta de los márgenes de error reglamentarios.</p></div>
+      <p><strong>SOLICITA:</strong> Que se admita este escrito, se practiquen las pruebas interesadas y, en su defecto, se acuerde el archivo del expediente sancionador sin detracción de puntos ni sanción económica.</p>
+      <p style="margin-top:32px;">En _______________________, a ____ de ______________ de 202___. &nbsp;&nbsp;&nbsp; Fdo.: _______________________</p>
+      <hr style="margin:30px 0;">
+      <h2>Guía rápida de presentación en Sede Electrónica DGT</h2>
+      <ol><li>Accede a <strong>sede.dgt.gob.es</strong> → Multas → Presentación de alegaciones y recursos.</li>
+      <li>Identifícate con Certificado Digital, DNIe o Cl@ve.</li>
+      <li>Introduce el número de expediente y adjunta este documento guardado como PDF (Ctrl+P → Guardar como PDF).</li></ol>
+<div id="imperio-legal-bar" style="margin:24px auto 12px;padding:12px 16px;max-width:1100px;font-size:12px;line-height:1.5;color:#94a3b8;border-top:1px solid rgba(148,163,184,0.2);text-align:center;">
+  <span>Aviso Legal · Política de Privacidad · Uso de Cookies técnicas.</span>
+  <span> En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</span>
+</div>
+</body></html>`;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Escrito_Alegaciones_Multa_DGT_2026.html';
+      a.click();
+    }
+
+    analyze();
+  </script>
+</body>
+</html>

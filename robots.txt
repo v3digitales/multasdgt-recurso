@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://multasdgt-recurso.pages.dev/sitemap.xml
